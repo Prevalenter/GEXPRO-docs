@@ -382,6 +382,33 @@
 </div>
 <p>The sizes are the compressed download sizes; the unpacked archives are about 18&nbsp;MB (GX16) and 16&nbsp;MB (EX16). Both files were last updated on 18 September 2026.</p>
 
+<h2 id="simulation-model">Simulation model<a class="headerlink" href="#simulation-model" title="Link to this heading">¶</a></h2>
+<p>The GX16 hand is also available as a robot description for simulation, in URDF and in USD. Inside the archive the package and the robot are named <code>gx4m</code>.</p>
+<div class="bom-scroll">
+<table class="bom">
+<thead>
+<tr><th>Device</th><th>File</th><th class="num">Size</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>GX16 dexterous hand</td>
+<td class="src"><a href="../_static/models/gx4m.zip" download>gx4m.zip</a></td>
+<td class="num">2.0 MB</td>
+<td>URDF with 18 links and 17 joints (16 revolute, 1 fixed), 18 STL meshes, the USD conversion of the same model, and ROS launch and config files</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The archive holds 33 files and unpacks to about 11&nbsp;MB. It was last updated on 12 October 2026. It unpacks into a single <code>gx4m</code> folder:</p>
+<ul>
+<li><code>urdf/gx4m.urdf</code> &mdash; the robot description: <code>base_link</code>, <code>link1</code> to <code>link17</code>, and <code>joint1</code> to <code>joint17</code>, of which <code>joint1</code> to <code>joint16</code> are revolute and <code>joint17</code> is fixed. <code>urdf/gx4m.csv</code> sits next to it.</li>
+<li><code>meshes/</code> &mdash; one STL mesh per link, referenced from the URDF as <code>package://gx4m/meshes/&hellip;</code>.</li>
+<li><code>usd/gx4m.usd</code> &mdash; the USD model, which loads the layers in <code>usd/configuration/</code> (<code>gx4m_base.usd</code>, <code>gx4m_physics.usd</code>, <code>gx4m_robot.usd</code>, <code>gx4m_sensor.usd</code>). <code>usd/config.yaml</code> records the settings used to convert the URDF: fixed base, position-target joint drives with stiffness 2.0 and damping 0.1, and convex-hull colliders.</li>
+<li><code>package.xml</code>, <code>CMakeLists.txt</code>, <code>launch/</code> and <code>config/</code> &mdash; a catkin (ROS&nbsp;1) package with <code>display.launch</code> (RViz with a joint-state slider GUI), <code>gazebo.launch</code>, and the controller joint names in <code>config/joint_names_gx4m.yaml</code>.</li>
+<li><code>export.log</code> &mdash; the log written when the URDF was exported from CAD.</li>
+</ul>
+<p>To use the URDF outside ROS, replace the <code>package://gx4m/</code> prefix in the mesh paths with the path to the unpacked folder. <code>display.launch</code> points RViz to a <code>urdf.rviz</code> layout that is not in the archive, so RViz opens with its default layout.</p>
+
 <h2>Model previews<a class="headerlink" href="#model-previews" title="Link to this heading">¶</a></h2>
 <p>Every STEP file in the two archives is rendered below straight from the CAD geometry, so the previews show what the downloads contain. Parts are grouped by file name, and each caption gives the file name and the bounding box of the solid in millimetres, measured on the model. Click a thumbnail to open the full-size render.</p>
 <p>Structural parts are shaded in a neutral grey and the silicone fingertip parts in the pink used elsewhere on this site; the shading is a rendering style and carries no material or print information. Both archives store each part on its own, without assembly transforms, so the parts are shown individually.</p>

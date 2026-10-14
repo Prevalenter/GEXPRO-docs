@@ -21,6 +21,8 @@
 - `hardware/mechanical-design.html`：机械设计文件页，含 GX16 / EX16 压缩包下载链接
 - `hardware/GX16 STEP file.zip`、`hardware/EX16 STEP file.zip`：GX16 灵巧手与 EX16 外骨骼手套的
   STEP 模型压缩包，直接以普通文件提交（每个几 MB），不要引入 Git LFS
+- `tutorials/gx16-assembly.html`：GX16 组装教程页，按食指、中指、无名指、大拇指嵌入四个 YouTube 视频
+  （`youtube-nocookie.com` 嵌入 + 「Watch on YouTube」链接）；`tutorials/` 下页面的站内链接写法同 `hardware/`
 - `_static/`：Furo 主题样式、脚本与图片资源
 - `.nojekyll`：关闭 GitHub Pages 的 Jekyll 处理，不要删除
 

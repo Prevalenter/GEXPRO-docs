@@ -30,3 +30,5 @@ hardware/GX16 STEP file
 
 **/*.zip
 !_static/models/gx4m.zip
+!hardware/GX16 STEP file.zip
+!hardware/EX16 STEP file.zip
